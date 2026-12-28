@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Liquid Glass Discord webhook composer with embed preview, JSON export, and browser-side sending.">
+  <title>Webhook Studio — archiveAntt</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root{--accent:#9d8cff;--accent-2:#66dcff;--accent-3:#f5a8ff}
+    .composer-preview{align-items:start}.discord-preview{border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:18px;background:#11141a;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}.message-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.avatar{width:42px;height:42px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:900;color:#08111d;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.username{font-weight:800}.bot-tag{font-size:.68rem;background:#5865f2;border-radius:5px;padding:2px 5px;margin-left:5px}.message-content{white-space:pre-wrap;overflow-wrap:anywhere;color:#dce2ea;line-height:1.45}.embed{display:grid;grid-template-columns:4px minmax(0,1fr);margin-top:12px;border-radius:8px;background:#22262d;overflow:hidden}.embed-bar{background:var(--embed-color,#5865f2)}.embed-body{padding:13px 15px;min-width:0}.embed-body a{color:#73b7ff;text-decoration:none}.embed-title{font-weight:800;margin-bottom:7px;overflow-wrap:anywhere}.embed-description{white-space:pre-wrap;color:#c7ced8;font-size:.92rem;line-height:1.45;overflow-wrap:anywhere}.embed-author,.embed-footer{display:flex;align-items:center;gap:7px;color:#d6dce5;font-size:.82rem}.embed-author{margin-bottom:7px;font-weight:750}.embed-footer{margin-top:10px;color:#969daa}.round-icon{width:20px;height:20px;border-radius:999px;object-fit:cover}.embed-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:11px}.embed-field{min-width:0}.embed-field.inline{grid-column:span 1}.embed-field:not(.inline){grid-column:1/-1}.embed-field strong{display:block;font-size:.82rem;margin-bottom:3px}.embed-field span{color:#c7ced8;font-size:.88rem;white-space:pre-wrap;overflow-wrap:anywhere}.embed-image{max-width:100%;border-radius:8px;margin-top:10px}.embed-thumb{float:right;max-width:84px;max-height:84px;border-radius:8px;margin-left:12px}.field-row{display:grid;grid-template-columns:1fr 1.5fr auto auto;gap:9px;align-items:end;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:10px;background:rgba(255,255,255,.045)}.inline-check{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.8rem;padding-bottom:10px}.inline-check input{accent-color:var(--accent)}@media(max-width:720px){.field-row{grid-template-columns:1fr}.inline-check{padding-bottom:0}.embed-fields{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <span class="orb orb-a"></span><span class="orb orb-b"></span>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="https://archiveant.org" target="_blank" rel="noreferrer">
+        <span class="brand-mark">A/</span>
+        <span>archiveAntt<small>public tools</small></span>
+      </a>
+      <a class="glass-button" href="https://github.com/fugitivebreach/webhook-studio" target="_blank" rel="noreferrer">Source</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Liquid Glass utility 02</p>
+        <h1>Webhook studio.</h1>
+        <p class="hero-copy">Compose Discord webhook messages with a live embed preview, clean JSON output, reusable operational presets, and optional browser-side test sends.</p>
+      </div>
+      <div class="hero-badge glass"><strong>0</strong><span>servers or databases involved</span></div>
+    </section>
+
+    <div class="grid composer-preview">
+      <section class="glass-card span-7">
+        <div class="card-title">
+          <div><h2>Composer</h2><p>Build the payload visually. Empty embed sections are omitted automatically.</p></div>
+          <span class="step-pill">json</span>
+        </div>
+
+        <div class="notice warning">Webhook URLs act like credentials. They stay in this browser page, but only paste one you control and never publish it in a screenshot or repository.</div>
+
+        <div class="field-grid" style="margin-top:16px">
+          <div class="field full">
+            <label for="webhookUrl">Webhook URL <span class="hint">optional until sending</span></label>
+            <input class="glass-input" id="webhookUrl" type="url" placeholder="https://discord.com/api/webhooks/..." autocomplete="off">
+          </div>
+          <div class="field"><label for="username">Webhook username</label><input class="glass-input" id="username" maxlength="80" placeholder="Royal Guard"></div>
+          <div class="field"><label for="avatarUrl">Avatar URL</label><input class="glass-input" id="avatarUrl" type="url" placeholder="https://.../avatar.png"></div>
+          <div class="field full"><label for="content">Message content</label><textarea class="glass-textarea" id="content" maxlength="2000" placeholder="Plain message outside the embed. Supports Discord markdown."></textarea></div>
+        </div>
+
+        <div class="button-row" style="margin:18px 0">
+          <button class="glass-button" data-preset="moderation" type="button">Moderation log</button>
+          <button class="glass-button" data-preset="deploy" type="button">Deployment alert</button>
+          <button class="glass-button" data-preset="error" type="button">Error report</button>
+          <button class="glass-button danger" id="resetComposer" type="button">Reset</button>
+        </div>
+
+        <div class="card-title" style="margin-top:4px"><div><h3>Embed</h3><p>Rich content for logs, alerts, panels, and status updates.</p></div></div>
+        <div class="field-grid">
+          <div class="field"><label for="embedTitle">Title</label><input class="glass-input" id="embedTitle" maxlength="256" placeholder="Moderation action logged"></div>
+          <div class="field"><label for="embedUrl">Title URL</label><input class="glass-input" id="embedUrl" type="url" placeholder="https://..."></div>
+          <div class="field full"><label for="embedDescription">Description</label><textarea class="glass-textarea" id="embedDescription" maxlength="4096" placeholder="Embed body text."></textarea></div>
+          <div class="field"><label for="embedColor">Color</label><input class="glass-input" id="embedColor" type="color" value="#5865f2" style="height:46px;padding:5px"></div>
+          <div class="field"><label class="inline-check" style="padding:14px 0 0"><input id="includeTimestamp" type="checkbox" checked> include current timestamp</label></div>
+          <div class="field"><label for="authorName">Author name</label><input class="glass-input" id="authorName" maxlength="256" placeholder="archiveAntt systems"></div>
+          <div class="field"><label for="authorIcon">Author icon URL</label><input class="glass-input" id="authorIcon" type="url" placeholder="https://.../icon.png"></div>
+          <div class="field"><label for="footerText">Footer text</label><input class="glass-input" id="footerText" maxlength="2048" placeholder="case #1024"></div>
+          <div class="field"><label for="footerIcon">Footer icon URL</label><input class="glass-input" id="footerIcon" type="url" placeholder="https://.../icon.png"></div>
+          <div class="field"><label for="imageUrl">Large image URL</label><input class="glass-input" id="imageUrl" type="url" placeholder="https://.../image.png"></div>
+          <div class="field"><label for="thumbnailUrl">Thumbnail URL</label><input class="glass-input" id="thumbnailUrl" type="url" placeholder="https://.../thumb.png"></div>
+        </div>
+
+        <div class="card-title" style="margin-top:18px"><div><h3>Embed fields</h3><p>Add compact structured details.</p></div><button class="glass-button" id="addField" type="button">Add field</button></div>
+        <div id="fieldRows" style="display:grid;gap:10px"></div>
+      </section>
+
+      <aside class="glass-card span-5">
+        <div class="card-title">
+          <div><h2>Live preview</h2><p>Approximate Discord rendering.</p></div>
+          <span class="status-pill"><span class="status-dot"></span> live</span>
+        </div>
+        <div class="discord-preview" id="discordPreview"></div>
+        <div class="field full" style="margin-top:18px">
+          <label for="payloadOutput">Payload JSON</label>
+          <pre class="output" id="payloadOutput"></pre>
+        </div>
+        <div class="button-row">
+          <button class="glass-button primary" id="copyPayload" type="button">Copy JSON</button>
+          <button class="glass-button" id="downloadPayload" type="button">Download</button>
+          <button class="glass-button danger" id="sendWebhook" type="button">Send test</button>
+        </div>
+        <div class="notice" id="sendStatus" style="margin-top:14px">Ready. Payload generation is local; sending is optional.</div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <span>Built by archiveAntt for moderation, deployment, and operational messaging workflows.</span>
+      <span><a href="https://archiveant.org">portfolio</a> · <a href="https://github.com/fugitivebreach">github</a></span>
+    </footer>
+  </main>
+  <div class="toast glass" id="toast">Copied.</div>
+  <script src="app.js"></script>
+</body>
+</html>
